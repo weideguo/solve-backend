@@ -6,7 +6,7 @@ import tempfile
 from rest_framework.response import Response
 from django.http import FileResponse
 from django.utils.encoding import escape_uri_path
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_noop
 
 from auth_new import baseview
 from auth_new.decorators import super_privilege
@@ -455,7 +455,7 @@ class Order(baseview.BaseView):
 
             return Response({"status": 1, "data": summary})
 
-    @super_privilege(msg=util.safe_decode(_("only super user can delete")))
+    @super_privilege(msg=gettext_noop("only super user can delete"))
     def delete(self, request, args=None):
         """
         删除单条工单信息
