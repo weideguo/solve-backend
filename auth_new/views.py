@@ -17,7 +17,7 @@ from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth import authenticate
 from django.shortcuts import redirect
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext as _, gettext_noop
 
 from . import baseview, util
 from .models import Account, CASProxyPgt, PermanentToken, ApiInvokeRule
@@ -49,7 +49,7 @@ class UserInfo(baseview.BaseView):
 
         return Response({"status": 1, "page": page_number, "data": info})
 
-    @super_privilege(msg=util.safe_decode(_("only super user can change password")))
+    @super_privilege(msg=gettext_noop("only super user can change password"))
     def put(self, request, args=None):
         username = request.data["username"]
         new_password = request.data["new"]
@@ -76,7 +76,7 @@ class UserInfo(baseview.BaseView):
                 }
             )
 
-    @super_privilege(msg=util.safe_decode(_("only super user can add user")))
+    @super_privilege(msg=gettext_noop("only super user can add user"))
     def post(self, request, args=None):
         username = request.data["username"]
         password = request.data["password"]
@@ -102,7 +102,7 @@ class UserInfo(baseview.BaseView):
                 }
             )
 
-    @super_privilege(msg=util.safe_decode(_("only super user can delete")))
+    @super_privilege(msg=gettext_noop("only super user can delete"))
     def delete(self, request, args=None):
         username = args
         Account.objects.filter(username=username).delete()
@@ -369,7 +369,7 @@ class PermanentTokenCrud(baseview.BaseView):
             {"status": -1, "msg": util.safe_decode(_("operation not support"))}
         )
 
-    @super_privilege(msg=util.safe_decode(_("only super user can change token")))
+    @super_privilege(msg=gettext_noop("only super user can change token"))
     def post(self, request, args=None):
         if args == "delete":
             token_str = request.data.get("token", "")
@@ -509,7 +509,7 @@ class ApiInvokeRuleCrud(baseview.BaseView):
             {"status": -1, "msg": util.safe_decode(_("operation not support"))}
         )
 
-    @super_privilege(msg=util.safe_decode(_("only super user can change invoke rule")))
+    @super_privilege(msg=gettext_noop("only super user can change invoke rule"))
     def post(self, request, args=None):
         if args == "create":
             path = request.data.get("path", None)

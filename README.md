@@ -39,8 +39,8 @@ gunicorn setting.wsgi:application -c gunicorn.conf -p solve_backend.pid -n solve
 ```
 
 ### multi language ###
-语言选择由前端请求的http头 Accept-Languague （django request.META['HTTP_ACCEPT_LANGUAGUE'）控制  
-默认使用中文 zh_cn/zh-CN  即对应 zh_Hans，前端的http头不区分大小写以及下划线，以及可以只匹配前部
+前端可通过请求头 `Accept-Language` 指定语言，Django 中对应 `request.META['HTTP_ACCEPT_LANGUAGE']`。
+例如，`Accept-Language: en-US` 使用英文，`Accept-Language: zh-Hans` 使用简体中文。项目默认使用简体中文。
 ```shell
 # 后端设置
 # python manage.py makemessages -l en
